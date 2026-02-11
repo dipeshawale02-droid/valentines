@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine? 💖</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff0f6;
+      overflow-x: hidden;
+    }
+
+    /* Doodle background */
+    .doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.15;
+      font-size: 60px;
+    }
+    .doodles span {
+      position: absolute;
+    }
+
+    .card {
+      background: white;
+      padding: 2.5rem 2rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 460px;
+      width: 92%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #c9184a;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #6a1a33;
+    }
+
+    /* Photo strip */
+    .photos {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.5rem;
+    }
+    .photos img {
+      height: 120px;
+      border-radius: 16px;
+      object-fit: cover;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      transform: rotate(var(--r));
+    }
+
+    .buttons {
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      font-size: 1rem;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 0 10px 20px rgba(255,77,109,0.4);
+      margin-right: 0.5rem;
+    }
+
+    #noBtn {
+      background: #f1f1f1;
+      color: #555;
+      position: absolute;
+      right: 0;
+      top: 0;
+    }
+
+    /* Floating hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 4s linear forwards;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cute doodles -->
+  <div class="doodles">
+    <span style="top:5%; left:10%">💖</span>
+    <span style="top:20%; right:8%">🌸</span>
+    <span style="bottom:15%; left:6%">✨</span>
+    <span style="bottom:10%; right:12%">💌</span>
+    <span style="top:45%; left:3%">🫶</span>
+  </div>
+
+  <div class="card" id="card">
+    <h1>Hey Swara 💕</h1>
+    <p>I was thinking about us… and I have a very important question 🥰</p>
+    <p style="font-size:0.95rem; opacity:0.8">(Also, if you’re wondering… yes, this website was made by me 😌)</p>
+
+    <!-- Replace images below with your own -->
+    <div class="photos">
+      <img src="photo1.jpg" style="--r:-4deg" alt="Us" />
+      <img src="photo2.jpg" style="--r:3deg" alt="Us" />
+      <img src="photo3.jpg" style="--r:-2deg" alt="Us" />
+    </div>
+    <p style="font-size:0.9rem; opacity:0.75">Every wow moment you see here? Yep. Also made by me 😉</p>
+
+    <p>Will you be my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const card = document.getElementById('card');
+    const hearts = document.getElementById('hearts');
+
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 80 - 40;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    yesBtn.addEventListener('click', () => {
+      card.innerHTML = `
+        <h1>She said YES!!! 💘</h1>
+        <p>Officially declaring this Valentine’s moment</p>
+        <p><strong>Made by me.</strong> For <strong>Swara</strong>. With a lot of love ❤️</p>
+        <p style="font-size:0.9rem; opacity:0.8">Get ready… I have many more wow things coming 😌</p>
+      `;
+      for (let i = 0; i < 50; i++) createHeart();
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['💖','💘','❤️','💕'][Math.floor(Math.random()*4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+      hearts.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+  </script>
+</body>
+</html>
